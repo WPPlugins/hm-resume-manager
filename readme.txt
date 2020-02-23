@@ -4,7 +4,7 @@ Donate link: https://www.paypal.me/mhmrajib/2
 Tags: resume, cv, experience, skills, education
 Requires at least: 4.6
 Tested up to: 5.3.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -12,8 +12,11 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 A Resume Manager plugin to display user resume at front page. Use shortcode: [hm_resume_manager]
 
 == Description ==
+You have a domain and you are confused what to do with it? Why not use it as a resume landing page and point people to should a conversation occur surrounding job prospects. 
 
 This [HM Resume Manager](http://www.hossnimubarak.com) plugin create a resume with personal information, education & experience history, as well as a list of skills with career summary.
+
+It looks great, is fast and easy to manage.
 
 **🌟 Plugin Features:**
 
@@ -26,8 +29,17 @@ This [HM Resume Manager](http://www.hossnimubarak.com) plugin create a resume wi
 * Skills and Career summary
 * Photo Upload option
 * Shortcoded
+* Fully Responsive
 
-➡️Useage of Shortcode:⬅️
+
+➡️ Benefits you’ll get by using this plugin:**
+
+* Convert your unused domain into a resume landing page
+* Replicated your print resume for the web
+* Sent recruiters to it and get hired!
+
+
+➡️ Useage of Shortcode:⬅️
 
 <strong> To display resume use the below shortcode </strong>
 
@@ -35,7 +47,7 @@ This [HM Resume Manager](http://www.hossnimubarak.com) plugin create a resume wi
 
 
 **Demo:**
-[See the Demo](http://plugin.hossnimubarak.com/resume/)
+[See the Demo](http://plugin.hossnimubarak.com/hm-resume-manager/)
 
 
 **📋 Feedback/Rating:**
@@ -95,6 +107,12 @@ Please go to HM Resume Manager menu, and setup your resume information.
 
 
 == Changelog ==
+
+= 1.0.2 =
+* Facebook link hardcoded issue fixed
+* Some bug fixes
+* Layout improved
+* Resposive issue fixed
 
 = 1.0.1 =
 * Some bug fixes
