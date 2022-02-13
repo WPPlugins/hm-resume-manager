@@ -12,7 +12,7 @@ if (is_array(stripslashes_deep(unserialize(get_option('hmrm_general_settings')))
     $hmrmContactNo             = !empty($hmrmGeneralSettings['hmrm_contact_number']) ? $hmrmGeneralSettings['hmrm_contact_number'] : '';
     $hmrmTwitter             = !empty($hmrmGeneralSettings['hmrm_twitter']) ? $hmrmGeneralSettings['hmrm_twitter'] : '';
     $hmrmFacebook             = !empty($hmrmGeneralSettings['hmrm_facebook']) ? $hmrmGeneralSettings['hmrm_facebook'] : '';
-    $hmrmSkills                = !empty($hmrmGeneralSettings['hmrm_skills']) ? wp_kses_post($hmrmGeneralSettings['hmrm_skills']) : '';
+    //$hmrmSkills                = !empty($hmrmGeneralSettings['hmrm_skills']) ? wp_kses_post($hmrmGeneralSettings['hmrm_skills']) : '';
 } else {
     $hmrmPhotograph         = "";
     $hmrmAuthorName         = $hmrmCurrentUser->display_name;
@@ -24,7 +24,7 @@ if (is_array(stripslashes_deep(unserialize(get_option('hmrm_general_settings')))
     $hmrmContactNo             = '';
     $hmrmTwitter            = '';
     $hmrmFacebook             = '';
-    $hmrmSkills                = '';
+    //$hmrmSkills                = '';
 }
 
 if (is_array(stripslashes_deep(unserialize(get_option('hmrm_style_settings'))))) {
@@ -35,12 +35,14 @@ if (is_array(stripslashes_deep(unserialize(get_option('hmrm_style_settings')))))
     $hmrmBgClr         = !empty($hmrmStyleSettings['hmrm_bg_color']) ? $hmrmStyleSettings['hmrm_bg_color'] : "#FFFAF0";
     $hmrmBrdrClr         = !empty($hmrmStyleSettings['hmrm_border_color']) ? $hmrmStyleSettings['hmrm_border_color'] : "#FF6633";
 } else {
-    $hmrmSkillLabelText         = "";
-    $hmrmEduLabelText = "";
-    $hmrmExpLabelText = "";
+    $hmrmSkillLabelText = "Skills";
+    $hmrmEduLabelText = "Education";
+    $hmrmExpLabelText = "Experience";
     $hmrmBgClr = "#FFFAF0";
     $hmrmBrdrClr = "#FF6633";
 }
+
+$hmrmSkillsSettings = get_option('hmrm_skills_settings');
 ?>
 
 <style type="text/css">
@@ -119,7 +121,22 @@ div.hm_cv_top {
             <div class="hmrm-cv-skills">
                 <div class="hm_cv_skills_title"><?php echo esc_html($hmrmSkillLabelText); ?></div>
                 <div class="hm_skills_items">
-                    <?php echo wpautop(wp_kses_post($hmrmSkills)); ?>
+                    <?php
+                    if ($hmrmSkillsSettings) {
+                        $hmrmSkillsC = 0;
+                        foreach ($hmrmSkillsSettings as $hmrmSkills) {
+
+                    ?>
+                    <div class="single-progressbar hmrm-skill-item">
+                        <h4 class="title"><?php echo esc_html($hmrmSkills['hmrm_skill_name']); ?></h4>
+                        <div id="progressbar_<?php printf('%d', $hmrmSkillsC); ?>"
+                            data-percentage="<?php echo esc_attr($hmrmSkills['hmrm_skill_percentage']); ?>"
+                            data-color="<?php echo esc_attr($hmrmSkills['hmrm_skill_bg_color']); ?>">
+                        </div>
+                    </div>
+                    <?php $hmrmSkillsC++;
+                        }
+                    } ?>
                 </div>
             </div>
             <!-- SKILLS ENDED -->
@@ -160,21 +177,23 @@ div.hm_cv_top {
         <?php
         $hmrmExpSettings = get_option('hmrm_exp_settings');
         if ($hmrmExpSettings) {
-            for ($hmrmExp = 0; $hmrmExp < count($hmrmExpSettings); $hmrmExp++) {
+            $hmrmExp = 0;
+            foreach ($hmrmExpSettings as $hmrmExpSetting) {
+                $hmrmExp++;
         ?>
-        <div class="hm_cv_experience_cmp"><?php printf('%d', $hmrmExp + 1); ?>.
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_company']); ?></div>
+        <div class="hm_cv_experience_cmp"><?php printf('%d', $hmrmExp); ?>.
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_company']); ?></div>
         <div class="hm_cv_experience_position">
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_job_title']); ?>
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_job_title']); ?>
         </div>
         <div class="hm_cv_experience_period">
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_start_month']); ?>,
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_start_year']); ?> -
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_end_month']); ?>,
-            <?php echo esc_html($hmrmExpSettings[$hmrmExp]['hmrm_exp_end_year']); ?>
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_start_month']); ?>,
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_start_year']); ?> -
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_end_month']); ?>,
+            <?php echo esc_html($hmrmExpSetting['hmrm_exp_end_year']); ?>
         </div>
         <div class="hm_cv_experience_role">
-            <?php echo wp_kses_post($hmrmExpSettings[$hmrmExp]['hmrm_exp_role']); ?>
+            <?php echo wp_kses_post($hmrmExpSetting['hmrm_exp_role']); ?>
         </div>
         <hr>
         <?php

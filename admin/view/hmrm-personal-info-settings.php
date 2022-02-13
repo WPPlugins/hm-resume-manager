@@ -15,7 +15,7 @@ if (isset($_POST['updateGeneralSettings'])) {
         'hmrm_photograph'           => (sanitize_file_name($_POST['hmrm_photograph']) != '') ? sanitize_file_name($_POST['hmrm_photograph']) : '',
         'hmrm_twitter'              => (!empty($_POST['hmrm_twitter']) && (sanitize_text_field($_POST['hmrm_twitter']) != '')) ? sanitize_text_field($_POST['hmrm_twitter']) : '',
         'hmrm_facebook'             => (!empty($_POST['hmrm_facebook']) && (sanitize_text_field($_POST['hmrm_facebook']) != '')) ? sanitize_text_field($_POST['hmrm_facebook']) : '',
-        'hmrm_skills'               => !empty($_POST['hmrm_skills']) ? wp_kses_post($_POST['hmrm_skills']) : '',
+        //'hmrm_skills'               => !empty($_POST['hmrm_skills']) ? wp_kses_post($_POST['hmrm_skills']) : '',
     );
     $hmrmShowGeneralMessage = update_option('hmrm_general_settings', serialize($hmrmGeneralSettingsInfo));
 }
@@ -23,12 +23,20 @@ $hmrmGeneralSettings = stripslashes_deep(unserialize(get_option('hmrm_general_se
 //echo "<pre>";
 //print_r($hmrmGeneralSettings);
 ?>
-<div id="wph-wrap-all" class="wrap hmrm-settings-page">
-    <div class="settings-banner">
-        <h2><?php esc_html_e('HM Resume Personal Info Settings', HMRM_TXT_DOMAIN); ?></h2>
-    </div>
-    <?php //if($hmrmShowGeneralMessage): $this->hmrm_display_notification('success', 'Your information updated successfully.'); endif; 
+<div id="hmcs-wrap-all" class="wrap hmcs-settings-wrap">
+    <?php if ($hmrmShowGeneralMessage) : $this->hmrm_display_notification('success', 'Your information updated successfully.');
+    endif;
     ?>
+    <div class="hmcs-header-bar">
+        <div class="hmcs-header-left">
+            <div class="hmcs-header-bar-logo">
+                <img src="<?php echo esc_attr(HMRM_ASSETS . 'img/tools.png'); ?>" alt="hm-resume-manager">
+            </div>
+            <h3 class="hmcs-header-title"><?php esc_html_e('Personal Info Settings', HMRM_TXT_DOMAIN);
+                                            ?></h3>
+        </div>
+        <div class="hmcs-header-right"></div>
+    </div>
 
     <form name="hmrm_general_settings_form" role="form" class="form-horizontal" method="post" action=""
         id="hmrm-general-settings-form">
@@ -127,21 +135,6 @@ $hmrmGeneralSettings = stripslashes_deep(unserialize(get_option('hmrm_general_se
                     </div>
                 </td>
             </tr>
-            <tr class="hmrm_skills">
-                <th scope="row">
-                    <label for="hmrm_skills"><?php esc_html_e('Skills:', HMRM_TXT_DOMAIN); ?></label>
-                </th>
-                <td>
-                    <div style="width:700px;">
-                        <?php
-                        $hmrmSkillsSettings = array('media_buttons' => false, 'textarea_rows' => '10');
-                        $hmrmSkillsContent  = wp_kses_post($hmrmGeneralSettings['hmrm_skills']);
-                        $hmrmSkillsId       = 'hmrm_skills';
-                        wp_editor($hmrmSkillsContent, $hmrmSkillsId, $hmrmSkillsSettings);
-                        ?>
-                    </div>
-                </td>
-            </tr>
             <tr class="hmrm_photograph">
                 <th scope="row">
                     <label for="hmrm_photograph"><?php esc_html_e('Photgraph:', HMRM_TXT_DOMAIN); ?></label>
@@ -164,6 +157,6 @@ $hmrmGeneralSettings = stripslashes_deep(unserialize(get_option('hmrm_general_se
             </tr>
         </table>
         <p class="submit"><button id="updateGeneralSettings" name="updateGeneralSettings"
-                class="button button-primary"><?php esc_attr_e('Update Personal Info', HMRM_TXT_DOMAIN); ?></button></p>
+                class="hmcs-btn"><?php esc_html_e('Update Settings', HMRM_TXT_DOMAIN); ?></button></p>
     </form>
 </div>
