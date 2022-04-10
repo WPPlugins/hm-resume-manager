@@ -3,8 +3,8 @@ Contributors: hmplugin, mhmrajib
 Donate link: https://www.paypal.me/mhmrajib
 Tags: resume, cv, experience, skills, education, Resume Maker, Free Resume, Make Resume, Online Resume, best resume plugin, free resume plugin, best free resume plugin, resume manager, personal info, display resume, display portfolio, career, career info, skills info, display skill
 Requires at least: 5.0
-Tested up to: 5.8.1
-Stable tag: 1.0.4
+Tested up to: 5.9
+Stable tag: 1.0.5
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -141,6 +141,10 @@ Now create a page and insert the shortode [hm_resume_manager] through TinyMCE ed
 
 
 == Changelog ==
+
+= 1.0.5 =
+* CSS changed
+* Minor bug fixed
 
 = 1.0.4 =
 * Skills settings page added
