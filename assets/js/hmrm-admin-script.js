@@ -8,7 +8,17 @@
         $('#hmrm_skill_bg_color_' + skl).wpColorPicker();
     }
 
-    var hmrmColorPicker = ['#hmrm_bg_color', '#hmrm_border_color'];
+    var hmrmColorPicker = [
+        '#hmrm_bg_color',
+        '#hmrm_border_color',
+        '#hmrm_name_color',
+        '#hmrm_title_color',
+        '#hmrm_carrer_summary_color',
+        '#hmrm_contact_color',
+        '#hmrm_skill_label_color',
+        '#hmrm_edu_label_color',
+        '#hmrm_exp_label_color'
+    ];
 
     $.each(hmrmColorPicker, function(index, value) {
         $(value).wpColorPicker();
