@@ -7,12 +7,13 @@
  * Version:		        2.4.1
  * Author:		        HM Plugin
  * Author URI:	        https://hmplugin.com
- * Requires at least:   5.8
- * Requires PHP:        7.4
+ * Requires at least:   5.4
+ * Requires PHP:        7.2
+ * Tested up to:        6.7.1
  * Text Domain:         hm-resume-manager
  * Domain Path:         /languages/
- * License:		GPLv2 or later
- * License URI:	https://www.gnu.org/licenses/gpl-2.0.txt
+ * License:		GPL-2.0+
+ * License URI:	http://www.gnu.org/licenses/gpl-2.0.txt
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
