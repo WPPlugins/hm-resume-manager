@@ -4,16 +4,15 @@
  * Plugin Name:	HM Resume Manager
  * Plugin URI:	http://wordpress.org/plugins/hm-resume-manager/
  * Description:	This plugin display a Resume in a front page with personal information, education & experience history, as well as a list of skills with career summary. Use shortcode: [hm_resume_manager]
- * Version:		2.4
+ * Version:		        2.4.1
  * Author:		        HM Plugin
  * Author URI:	        https://hmplugin.com
- * Requires at least:   5.4
- * Requires PHP:        7.2
- * Tested up to:        6.7.1
+ * Requires at least:   5.8
+ * Requires PHP:        7.4
  * Text Domain:         hm-resume-manager
  * Domain Path:         /languages/
- * License:		GPL-2.0+
- * License URI:	http://www.gnu.org/licenses/gpl-2.0.txt
+ * License:		GPLv2 or later
+ * License URI:	https://www.gnu.org/licenses/gpl-2.0.txt
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -59,7 +58,7 @@ define('HMRM_SLUG', plugin_basename(__FILE__));
 define('HMRM_PRFX', 'hmrm_');
 define('HMRM_CLS_PRFX', 'cls-hmrm-');
 define('HMRM_TXT_DOMAIN', 'hm-resume-manager');
-define('HMRM_VERSION', '2.4');
+define('HMRM_VERSION', '2.4.1');
 
 require_once HMRM_PATH . 'inc/' . HMRM_CLS_PRFX . 'master.php';
 $hmrm = new Hmrm_Master();

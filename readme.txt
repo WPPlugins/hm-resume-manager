@@ -2,12 +2,12 @@
 Contributors: hmplugin, mhmrajib
 Donate link: https://www.paypal.me/mhmrajib
 Tags: resume, cv, experience, skills, education
-Requires at least: 5.4
-Tested up to: 6.7.1
-Stable tag: 2.4
-Requires PHP: 7.2
+Requires at least: 5.8
+Tested up to: 7.2
+Stable tag: 2.4.1
+Requires PHP: 7.4
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WordPress Resume Manager plugin to display and manage personal resume or CV at your WordPress webpage.
 
@@ -141,6 +141,9 @@ Now create a page and insert the shortode [hm_resume_manager] through TinyMCE ed
 
 
 == Changelog ==
+
+= 2.4.1 =
+* Updated Freemius SDK to the latest version
 
 = 2.4 =
 * Freemius SDK update to 2.9.0
